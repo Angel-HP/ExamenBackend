@@ -51,21 +51,21 @@ public class OrderController {
         return ResponseEntity.ok(orderService.changeStatus(id, status));
     }
 
-    @PatchMapping("/{orderId}/assign-driver/{driverId}")
+    @PatchMapping("/{orderId}/assignDriver/{driverId}")
     public ResponseEntity<OrderRecordReponse> assignDriver(
             @PathVariable UUID orderId,
             @PathVariable UUID driverId) {
         return ResponseEntity.ok(orderService.assignDriver(orderId, driverId));
     }
 
-    @PostMapping(value = "/{id}/upload-pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/{id}/uploadPdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<OrderRecordReponse> uploadPdf(
             @PathVariable UUID id,
             @RequestPart("file") MultipartFile file) {
         return ResponseEntity.ok(orderService.attachFile(id, file, true));
     }
 
-    @PostMapping(value = "/{id}/upload-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/{id}/uploadImage", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<OrderRecordReponse> uploadImage(
             @PathVariable UUID id,
             @RequestPart("file") MultipartFile file) {
