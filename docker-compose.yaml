@@ -1,0 +1,14 @@
+
+services:
+  transporte:
+    build: .
+    container_name: transporte-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/Transporte
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: "123456"
+    volumes:
+      - ./uploads:/app/uploads
