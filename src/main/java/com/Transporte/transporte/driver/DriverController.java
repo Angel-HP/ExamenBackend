@@ -2,6 +2,7 @@ package com.Transporte.transporte.driver;
 
 import com.Transporte.transporte.driver.records.DriverRecordReponse;
 import com.Transporte.transporte.driver.records.DriverRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,8 +25,14 @@ public class DriverController {
         return ResponseEntity.ok(driverService.getAll(pageable));
     }
 
+    @GetMapping("/active")
+    public ResponseEntity<Page<DriverRecordReponse>> getAllActive(
+            @PageableDefault(size = 10, page = 0) Pageable pageable) {
+        return ResponseEntity.ok(driverService.getAllActive(pageable));
+    }
+
     @PostMapping
-    public ResponseEntity<Void> createDriver(@RequestBody DriverRequest request){
+    public ResponseEntity<Void> createDriver(@Valid @RequestBody DriverRequest request) {
         driverService.createDriver(request);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
