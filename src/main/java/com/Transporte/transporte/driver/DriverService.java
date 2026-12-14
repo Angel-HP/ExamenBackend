@@ -23,6 +23,11 @@ public class DriverService {
                 .map(DriverRecordReponse::fromEntity);
     }
 
+    public Page<DriverRecordReponse> getAllActive(Pageable pageable) {
+        return driverRepository.findByActiveTrue(pageable)
+                .map(DriverRecordReponse::fromEntity);
+    }
+
     @Transactional
     public void createDriver(DriverRequest request){
         Driver driver = new Driver();
